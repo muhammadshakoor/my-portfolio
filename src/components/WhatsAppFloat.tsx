@@ -111,7 +111,6 @@ export default function WhatsAppFloat() {
       {/* Main button */}
       <motion.a
         href="https://wa.me/923107252754"
-        className="wa-float-btn"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -122,6 +121,7 @@ export default function WhatsAppFloat() {
         transition={{ type: "spring", stiffness: 260, damping: 20, delay: 2 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.93 }}
+        className="wa-button"
         style={{
           width: 60,
           height: 60,
@@ -137,12 +137,14 @@ export default function WhatsAppFloat() {
       >
         {/* Pulse ring */}
         <span
+          className="wa-pulse"
           style={{
             position: "absolute",
             inset: 0,
             borderRadius: "50%",
             background: "rgba(37,211,102,0.35)",
-            animation: "waPulse 2.2s ease-out infinite",
+            // A few pulses draw the eye; an endless one competes with the content.
+            animation: "waPulse 2.2s ease-out 3s 4",
           }}
         />
         <FaWhatsapp size={30} color="#fff" />
@@ -154,12 +156,16 @@ export default function WhatsAppFloat() {
           70%  { transform: scale(1.55); opacity: 0; }
           100% { transform: scale(1.55); opacity: 0; }
         }
-        /* Smaller and tucked into the corner on phones, where 60px at 28px in
-           covered the stat cards. */
-        @media (max-width: 480px) {
-          .wa-float { left: 16px !important; bottom: 16px !important; }
-          .wa-float-btn { width: 50px !important; height: 50px !important; }
-          .wa-float-btn svg { width: 25px; height: 25px; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .wa-pulse { animation: none !important; }
+        }
+
+        /* Phones: smaller and tucked into the corner so it covers less text. */
+        @media (max-width: 640px) {
+          .wa-float { left: 14px !important; bottom: 14px !important; }
+          .wa-button { width: 48px !important; height: 48px !important; }
+          .wa-button svg { width: 24px; height: 24px; }
         }
       `}</style>
     </div>
