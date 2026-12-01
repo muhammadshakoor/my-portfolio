@@ -124,12 +124,7 @@ export default function About() {
       />
 
       <div
-        className="about-container"
-        style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 48px",
-        }}
+        className="about-container site-container"
       >
         {/* ── Section header ── */}
         <motion.div {...fadeUp(0)} style={{ marginBottom: "clamp(32px, 4vw, 56px)" }}>
@@ -142,7 +137,7 @@ export default function About() {
               fontWeight: 500,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               marginBottom: 12,
             }}
           >
@@ -168,7 +163,7 @@ export default function About() {
               lineHeight: 1.05,
             }}
           >
-            About <span style={{ color: "#5B3CF5" }}>Me</span>
+            About <span style={{ color: "var(--brand-text)" }}>Me</span>
           </h2>
 
           <p
@@ -255,7 +250,7 @@ export default function About() {
               <p
                 style={{
                   fontSize: 13,
-                  color: "#5B3CF5",
+                  color: "var(--brand-text)",
                   fontWeight: 500,
                   marginBottom: 16,
                 }}
@@ -449,7 +444,7 @@ export default function About() {
               >
                 Associate Full Stack Developer &
                 <br />
-                <span style={{ color: "#5B3CF5" }}>
+                <span style={{ color: "var(--brand-text)" }}>
                   Automation Engineer
                 </span>
               </h3>
@@ -662,15 +657,6 @@ export default function About() {
 
       {/* Local CSS */}
       <style>{`
-        @keyframes pulse {
-          0%, 100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0.35;
-          }
-        }
-
         @media (max-width: 900px) {
           .about-main-grid {
             grid-template-columns: 1fr !important;
@@ -691,11 +677,6 @@ export default function About() {
         }
 
         @media (max-width: 768px) {
-          .about-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-
           .about-highlights-grid {
             grid-template-columns: 1fr !important;
           }

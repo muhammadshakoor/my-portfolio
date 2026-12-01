@@ -81,11 +81,8 @@ export default function Testimonials() {
       />
 
       <div
-        className="testimonials-container"
+        className="testimonials-container site-container"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 48px",
           position: "relative",
           zIndex: 1,
         }}
@@ -100,7 +97,7 @@ export default function Testimonials() {
               fontWeight: 500,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               marginBottom: 12,
             }}
           >
@@ -127,7 +124,7 @@ export default function Testimonials() {
               marginBottom: 10,
             }}
           >
-            What People <span style={{ color: "#5B3CF5" }}>Say</span>
+            What People <span style={{ color: "var(--brand-text)" }}>Say</span>
           </h2>
 
           <p
@@ -232,12 +229,6 @@ export default function Testimonials() {
           }
         }
 
-        @media (max-width: 768px) {
-          .testimonials-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-        }
       `}</style>
     </section>
   );

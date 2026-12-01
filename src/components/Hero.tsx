@@ -24,6 +24,35 @@ type Dot = {
   delay: number;
 };
 
+/* Seeded PRNG (mulberry32). Math.random() produced different dot positions on
+   the server and in the browser, so React reported a hydration mismatch. A
+   fixed seed gives the same "random" field on both sides. */
+function seeded(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const DOTS: Dot[] = (() => {
+  const rand = seeded(20240611);
+  const COLORS = ["#5B3CF5", "#00A882", "#e84a2a", "#c026d3"];
+  // Rounded so server and client serialise identical style strings.
+  const r = (n: number) => Math.round(n * 100) / 100;
+  return Array.from({ length: 18 }, (_, i) => ({
+    id: i,
+    x: r(rand() * 100),
+    y: r(rand() * 100),
+    size: r(rand() * 3 + 1.5),
+    color: COLORS[i % COLORS.length],
+    dur: r(rand() * 4 + 4),
+    delay: r(rand() * 4),
+  }));
+})();
+
 const socials = [
   {
     icon: FaGithub,
@@ -81,14 +110,6 @@ const socials = [
     bg: "var(--icon-bw-bg)",
     border: "var(--icon-bw-border)",
   },
-  {
-    icon: Download,
-    href: "/resume.pdf",
-    label: "Resume",
-    color: "#00A882",
-    bg: "rgba(0,168,130,0.08)",
-    border: "rgba(0,168,130,0.18)",
-  },
 ];
 
 export default function Hero() {
@@ -96,18 +117,6 @@ export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [text, setText] = useState("");
   const [typing, setTyping] = useState(true);
-  const [dots] = useState<Dot[]>(() => {
-    const COLORS = ["#5B3CF5", "#00A882", "#e84a2a", "#c026d3"];
-    return Array.from({ length: 18 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1.5,
-      color: COLORS[i % COLORS.length],
-      dur: Math.random() * 4 + 4,
-      delay: Math.random() * 4,
-    }));
-  });
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -163,7 +172,7 @@ export default function Hero() {
       <div className="hero-orb" style={{ width: 280, height: 280, top: "50%", left: "50%", transform: "translate(-50%, -50%)", background: "rgba(0,168,130,0.08)", animationDelay: "1.5s" }} />
 
       {/* Floating dots — held still when the visitor prefers reduced motion */}
-      {dots.map((d) => (
+      {DOTS.map((d) => (
         <motion.div
           key={d.id}
           className="absolute rounded-full pointer-events-none"
@@ -175,11 +184,10 @@ export default function Hero() {
 
       {/* Main content */}
       <div
-        className="hero-content relative z-10 w-full"
+        className="hero-content site-container relative z-10"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "clamp(96px, 10vw, 108px) 48px clamp(44px, 6vw, 72px)",
+          paddingTop: "clamp(96px, 10vw, 108px)",
+          paddingBottom: "clamp(44px, 6vw, 72px)",
           display: "flex",
           flexDirection: "column",
           alignItems: "stretch",
@@ -222,7 +230,7 @@ export default function Hero() {
           <motion.p
             {...fadeUp(0.2)}
             style={{
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               fontSize: "11px",
               fontWeight: 500,
               letterSpacing: "0.12em",
@@ -307,10 +315,11 @@ export default function Hero() {
             >
               <Briefcase size={16} /> View My Work
             </button>
+            {/* Resume is what recruiters look for first — it used to be the
+                last of eight small icons. GitHub stays in the icon row. */}
             <a
-              href="https://github.com/muhammadshakoor"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/resume.pdf"
+              download="Muhammad_Shakoor_Resume.pdf"
               style={{
                 display: "inline-flex", alignItems: "center", gap: "8px",
                 padding: "13px 22px", borderRadius: 14,
@@ -319,7 +328,7 @@ export default function Hero() {
                 textDecoration: "none",
               }}
             >
-              <FaGithub size={16} /> GitHub Profile
+              <Download size={16} /> Download Resume
             </a>
           </motion.div>
         </div>
@@ -330,7 +339,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
           className="hero-image-col"
-          style={{ flexShrink: 0, position: "relative", width: 340, marginTop: 118 }}
+          style={{ flexShrink: 0, position: "relative", width: 380, marginTop: 118 }}
         >
           {/* Decorative rotated background */}
           <div
@@ -401,7 +410,8 @@ export default function Hero() {
             transition={{ delay: 1.1 }}
             style={{
               position: "absolute",
-              top: -26, right: -24,
+              // Stays inside the content edge so it lines up with "Hire Me".
+              top: -26, right: 0,
               background: "var(--badge-bg)",
               border: "1px solid var(--badge-border)",
               borderRadius: 16,
@@ -434,7 +444,7 @@ export default function Hero() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px", width: "180px" }}>
             <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-            <span style={{ fontSize: "9px", color: "var(--text-3)", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <span style={{ fontSize: "10px", color: "var(--text-3)", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase" }}>
               connect
             </span>
             <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
@@ -448,7 +458,6 @@ export default function Hero() {
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={label}
-                  download={label === "Resume" ? "Muhammad_Shakoor_Resume.pdf" : undefined}
                   onMouseEnter={() => setHoveredSocial(label)}
                   onMouseLeave={() => setHoveredSocial(null)}
                   whileHover={{ scale: 1.1, y: -5, boxShadow: "0 8px 24px rgba(13,13,13,0.08)" }}
@@ -475,7 +484,7 @@ export default function Hero() {
                     pointerEvents: "none", zIndex: 50,
                     boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                   }}>
-                    {label === "Resume" ? "Download Resume" : label}
+                    {label}
                     <div style={{
                       position: "absolute",
                       top: "100%", left: "50%",
@@ -515,7 +524,7 @@ export default function Hero() {
             pointerEvents: "auto",
           }}
         >
-          <span style={{ fontSize: "9px", fontWeight: 500, letterSpacing: "0.22em", textTransform: "uppercase" }}>
+          <span style={{ fontSize: "10px", fontWeight: 500, letterSpacing: "0.22em", textTransform: "uppercase" }}>
             scroll
           </span>
           <ArrowDown size={13} />
@@ -546,23 +555,9 @@ export default function Hero() {
           50% { transform: translateY(-18px); }
         }
 
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.35; }
-        }
-
-        .cursor-blink { animation: blink 1s step-end infinite; }
-
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-
         @media (max-width: 860px) {
           .hero-content {
             padding-top: 90px !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
           }
 
           .hero-columns {

@@ -82,7 +82,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
             fontWeight: 700,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
-            color: "#5B3CF5",
+            color: "var(--brand-text)",
             background: "rgba(91,60,245,0.08)",
             border: "1px solid rgba(91,60,245,0.2)",
             marginBottom: 20,
@@ -183,14 +183,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
       </div>
 
       {/* Category tabs */}
-      <div
-        style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          paddingLeft: 24,
-          paddingRight: 24,
-        }}
-      >
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -267,7 +260,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
             <p style={{ fontSize: 13.5, color: "var(--text-3)", lineHeight: 1.7 }}>
               Add Markdown files under <code style={{ color: "var(--text-2)" }}>content/posts/</code>{" "}
               or publish via Sanity Studio at{" "}
-              <Link href="/studio" style={{ color: "#5B3CF5" }}>/studio</Link>.
+              <Link href="/studio" style={{ color: "var(--brand-text)" }}>/studio</Link>.
               Set <code style={{ color: "var(--text-2)" }}>NEXT_PUBLIC_SANITY_PROJECT_ID</code> in{" "}
               <code style={{ color: "var(--text-2)" }}>.env.local</code> to sync from the CMS.
             </p>

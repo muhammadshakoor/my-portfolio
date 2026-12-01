@@ -44,15 +44,15 @@ const emptyForm = {
 };
 
 /* ── reusable mini-components ─────────────────────── */
-function MultiPills({ options, selected, onToggle, color }: {
-  options: string[]; selected: string[]; onToggle: (v: string) => void; color: string;
+function MultiPills({ labelId, options, selected, onToggle, color }: {
+  labelId: string; options: string[]; selected: string[]; onToggle: (v: string) => void; color: string;
 }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+    <div role="group" aria-labelledby={labelId} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
       {options.map((opt) => {
         const on = selected.includes(opt);
         return (
-          <button key={opt} type="button" onClick={() => onToggle(opt)} style={{
+          <button key={opt} type="button" aria-pressed={on} onClick={() => onToggle(opt)} style={{
             padding: "5px 12px", borderRadius: 999, fontSize: 12, fontWeight: 500,
             cursor: "pointer", transition: "all 0.15s",
             border: `1px solid ${on ? color : "var(--border)"}`,
@@ -65,15 +65,15 @@ function MultiPills({ options, selected, onToggle, color }: {
   );
 }
 
-function RadioPills({ options, value, onChange, color }: {
-  options: string[]; value: string; onChange: (v: string) => void; color: string;
+function RadioPills({ labelId, options, value, onChange, color }: {
+  labelId: string; options: string[]; value: string; onChange: (v: string) => void; color: string;
 }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+    <div role="group" aria-labelledby={labelId} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
       {options.map((opt) => {
         const on = value === opt;
         return (
-          <button key={opt} type="button" onClick={() => onChange(on ? "" : opt)} style={{
+          <button key={opt} type="button" aria-pressed={on} onClick={() => onChange(on ? "" : opt)} style={{
             padding: "5px 12px", borderRadius: 999, fontSize: 12, fontWeight: 500,
             cursor: "pointer", transition: "all 0.15s",
             border: `1px solid ${on ? color : "var(--border)"}`,
@@ -86,7 +86,8 @@ function RadioPills({ options, value, onChange, color }: {
   );
 }
 
-function Sel({ value, onChange, onFocus, onBlur, style, children }: {
+function Sel({ id, value, onChange, onFocus, onBlur, style, children }: {
+  id: string;
   value: string; onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   onFocus: (e: React.FocusEvent<HTMLSelectElement>) => void;
   onBlur: (e: React.FocusEvent<HTMLSelectElement>) => void;
@@ -94,7 +95,7 @@ function Sel({ value, onChange, onFocus, onBlur, style, children }: {
 }) {
   return (
     <div style={{ position: "relative" }}>
-      <select value={value} onChange={onChange} onFocus={onFocus} onBlur={onBlur}
+      <select id={id} value={value} onChange={onChange} onFocus={onFocus} onBlur={onBlur}
         className="contact-select" style={{ ...style, paddingRight: 36, cursor: "pointer" }}>
         {children}
       </select>
@@ -166,7 +167,6 @@ export default function Contact() {
     if (!accessKey) {
       // Never leave a visitor with a dead form — hand them off to email instead.
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 6000);
       return;
     }
 
@@ -216,8 +216,8 @@ export default function Contact() {
         setSelectedCat(DEFAULT_CAT);
         setForm(emptyForm);
         setTimeout(() => setStatus("idle"), 5000);
-      } else { setStatus("error"); setTimeout(() => setStatus("idle"), 4000); }
-    } catch { setStatus("error"); setTimeout(() => setStatus("idle"), 4000); }
+      } else { setStatus("error"); }
+    } catch { setStatus("error"); }
   };
 
   const fadeUp = (delay = 0) => ({
@@ -254,12 +254,12 @@ export default function Contact() {
       <div style={{ position: "absolute", width: 380, height: 380, borderRadius: "50%", background: "rgba(91,60,245,0.06)", filter: "blur(75px)", top: 70, left: -150, pointerEvents: "none" }} />
       <div style={{ position: "absolute", width: 320, height: 320, borderRadius: "50%", background: "rgba(0,168,130,0.055)", filter: "blur(75px)", bottom: 80, right: -130, pointerEvents: "none" }} />
 
-      <div className="contact-container"
-        style={{ maxWidth: 1100, margin: "0 auto", padding: "0 48px", position: "relative", zIndex: 1 }}>
+      <div className="contact-container site-container"
+        style={{ position: "relative", zIndex: 1 }}>
 
         {/* Header */}
         <motion.div {...fadeUp(0)} style={{ marginBottom: "clamp(30px, 3.8vw, 52px)" }}>
-          <p style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "#5B3CF5", marginBottom: 12 }}>
+          <p style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--brand-text)", marginBottom: 12 }}>
             <span style={{ width: 20, height: 2, background: "#5B3CF5", borderRadius: 1, display: "inline-block" }} />
             Get In Touch
           </p>
@@ -364,7 +364,7 @@ export default function Contact() {
               {/* Response time badge */}
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontSize: 11, background: "rgba(22,163,74,0.15)", color: "#16a34a", fontWeight: 600, padding: "4px 10px", borderRadius: 20 }}>⏱ Replies within 24h</span>
-                <span style={{ fontSize: 11, background: "rgba(91,60,245,0.08)", color: "#5B3CF5", fontWeight: 600, padding: "4px 10px", borderRadius: 20 }}>🌍 Remote-ready</span>
+                <span style={{ fontSize: 11, background: "rgba(91,60,245,0.08)", color: "var(--brand-text)", fontWeight: 600, padding: "4px 10px", borderRadius: 20 }}>🌍 Remote-ready</span>
               </div>
             </div>
           </motion.div>
@@ -380,7 +380,7 @@ export default function Contact() {
                   const Icon = cat.icon;
                   const active = selectedCat === cat.id;
                   return (
-                    <motion.button key={cat.id} type="button" onClick={() => selectCat(cat.id)}
+                    <motion.button key={cat.id} type="button" aria-pressed={active} onClick={() => selectCat(cat.id)}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.97 }}
                       style={{
@@ -428,8 +428,8 @@ export default function Contact() {
                         {/* Full Stack */}
                         {selectedCat === "fullstack" && (<>
                           <div>
-                            <label style={labelSt}>Project Type</label>
-                            <Sel value={form.projectType} onChange={(e) => set("projectType", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
+                            <label htmlFor="cf-project-type" style={labelSt}>Project Type</label>
+                            <Sel id="cf-project-type" value={form.projectType} onChange={(e) => set("projectType", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
                               <option value="">Select project type…</option>
                               <option>SaaS Platform</option>
                               <option>E-Commerce Store</option>
@@ -441,56 +441,56 @@ export default function Contact() {
                             </Sel>
                           </div>
                           <div>
-                            <label style={labelSt}>Tech Stack Preferences</label>
-                            <MultiPills options={["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "TypeScript", "Docker", "No preference"]} selected={form.techStack} onToggle={(v) => toggle("techStack", v)} color="#5B3CF5" />
+                            <p id="cf-tech-stack-preferences" style={labelSt}>Tech Stack Preferences</p>
+                            <MultiPills labelId="cf-tech-stack-preferences" options={["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "TypeScript", "Docker", "No preference"]} selected={form.techStack} onToggle={(v) => toggle("techStack", v)} color="#5B3CF5" />
                           </div>
                           <div>
-                            <label style={labelSt}>Features Needed</label>
-                            <MultiPills options={["Auth / Login", "Payments", "REST API", "Real-time", "Admin Panel", "File Upload", "Email Notifications", "Role-based Access"]} selected={form.features} onToggle={(v) => toggle("features", v)} color="#5B3CF5" />
+                            <p id="cf-features-needed" style={labelSt}>Features Needed</p>
+                            <MultiPills labelId="cf-features-needed" options={["Auth / Login", "Payments", "REST API", "Real-time", "Admin Panel", "File Upload", "Email Notifications", "Role-based Access"]} selected={form.features} onToggle={(v) => toggle("features", v)} color="#5B3CF5" />
                           </div>
                         </>)}
 
                         {/* Frontend */}
                         {selectedCat === "frontend" && (<>
                           <div>
-                            <label style={labelSt}>Framework Preference</label>
-                            <RadioPills options={["React", "Next.js", "Vue", "Angular", "No preference"]} value={form.framework} onChange={(v) => set("framework", v)} color="#00A882" />
+                            <p id="cf-framework-preference" style={labelSt}>Framework Preference</p>
+                            <RadioPills labelId="cf-framework-preference" options={["React", "Next.js", "Vue", "Angular", "No preference"]} value={form.framework} onChange={(v) => set("framework", v)} color="#00A882" />
                           </div>
                           <div>
-                            <label style={labelSt}>Design Available?</label>
-                            <RadioPills options={["Yes — Figma / XD ready", "No — need design too", "Have rough wireframes"]} value={form.hasDesign} onChange={(v) => set("hasDesign", v)} color="#00A882" />
+                            <p id="cf-design-available" style={labelSt}>Design Available?</p>
+                            <RadioPills labelId="cf-design-available" options={["Yes — Figma / XD ready", "No — need design too", "Have rough wireframes"]} value={form.hasDesign} onChange={(v) => set("hasDesign", v)} color="#00A882" />
                           </div>
                         </>)}
 
                         {/* Backend */}
                         {selectedCat === "backend" && (<>
                           <div>
-                            <label style={labelSt}>API Type</label>
-                            <RadioPills options={["REST API", "GraphQL", "Both"]} value={form.apiType} onChange={(v) => set("apiType", v)} color="#e84a2a" />
+                            <p id="cf-api-type" style={labelSt}>API Type</p>
+                            <RadioPills labelId="cf-api-type" options={["REST API", "GraphQL", "Both"]} value={form.apiType} onChange={(v) => set("apiType", v)} color="#e84a2a" />
                           </div>
                           <div>
-                            <label style={labelSt}>Database</label>
-                            <RadioPills options={["PostgreSQL", "MongoDB", "MySQL", "SQL Server", "Redis", "No preference"]} value={form.database} onChange={(v) => set("database", v)} color="#e84a2a" />
+                            <p id="cf-database" style={labelSt}>Database</p>
+                            <RadioPills labelId="cf-database" options={["PostgreSQL", "MongoDB", "MySQL", "SQL Server", "Redis", "No preference"]} value={form.database} onChange={(v) => set("database", v)} color="#e84a2a" />
                           </div>
                           <div>
-                            <label style={labelSt}>Deployment Target</label>
-                            <RadioPills options={["Vercel", "Railway", "AWS", "Docker / VPS", "No preference"]} value={form.deployment} onChange={(v) => set("deployment", v)} color="#e84a2a" />
+                            <p id="cf-deployment-target" style={labelSt}>Deployment Target</p>
+                            <RadioPills labelId="cf-deployment-target" options={["Vercel", "Railway", "AWS", "Docker / VPS", "No preference"]} value={form.deployment} onChange={(v) => set("deployment", v)} color="#e84a2a" />
                           </div>
                         </>)}
 
                         {/* AI & Automation */}
                         {selectedCat === "automation" && (<>
                           <div>
-                            <label style={labelSt}>Tools / Platforms</label>
-                            <MultiPills options={["LangFlow", "Dify", "n8n", "Power Automate", "Power Apps", "Power BI"]} selected={form.tools} onToggle={(v) => toggle("tools", v)} color="#f59e0b" />
+                            <p id="cf-tools-platforms" style={labelSt}>Tools / Platforms</p>
+                            <MultiPills labelId="cf-tools-platforms" options={["LangFlow", "Dify", "n8n", "Power Automate", "Power Apps", "Power BI"]} selected={form.tools} onToggle={(v) => toggle("tools", v)} color="#f59e0b" />
                           </div>
                           <div>
-                            <label style={labelSt}>Current System / Tools</label>
-                            <input type="text" value={form.currentSystem} onChange={(e) => set("currentSystem", e.target.value)} placeholder="e.g. SharePoint, Excel, Notion, Airtable…" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
+                            <label htmlFor="cf-current-system-tools" style={labelSt}>Current System / Tools</label>
+                            <input id="cf-current-system-tools" type="text" value={form.currentSystem} onChange={(e) => set("currentSystem", e.target.value)} placeholder="e.g. SharePoint, Excel, Notion, Airtable…" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
                           </div>
                           <div>
-                            <label style={labelSt}>Automation Goal</label>
-                            <Sel value={form.automationGoal} onChange={(e) => set("automationGoal", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
+                            <label htmlFor="cf-automation-goal" style={labelSt}>Automation Goal</label>
+                            <Sel id="cf-automation-goal" value={form.automationGoal} onChange={(e) => set("automationGoal", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
                               <option value="">Select goal…</option>
                               <option>Automate a repetitive process</option>
                               <option>Build an AI agent / chatbot</option>
@@ -541,19 +541,19 @@ export default function Contact() {
 
                     <div className="form-two" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
                       <div>
-                        <label style={labelSt}>Your Name</label>
-                        <input type="text" value={form.name} onChange={(e) => set("name", e.target.value)} required placeholder="Muhammad…" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
+                        <label htmlFor="cf-your-name" style={labelSt}>Your Name</label>
+                        <input id="cf-your-name" type="text" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} required placeholder="Muhammad…" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
                       </div>
                       <div>
-                        <label style={labelSt}>Email Address</label>
-                        <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} required placeholder="hello@example.com" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
+                        <label htmlFor="cf-email-address" style={labelSt}>Email Address</label>
+                        <input id="cf-email-address" type="email" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} required placeholder="hello@example.com" style={inputBase} onFocus={focusIn} onBlur={blurIn} />
                       </div>
                     </div>
 
                     <div className="form-two" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
                       <div>
-                        <label style={labelSt}>Timeline</label>
-                        <Sel value={form.timeline} onChange={(e) => set("timeline", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
+                        <label htmlFor="cf-timeline" style={labelSt}>Timeline</label>
+                        <Sel id="cf-timeline" value={form.timeline} onChange={(e) => set("timeline", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
                           <option value="">Select timeline…</option>
                           <option>ASAP (&lt; 1 week)</option>
                           <option>1–2 weeks</option>
@@ -563,8 +563,8 @@ export default function Contact() {
                         </Sel>
                       </div>
                       <div>
-                        <label style={labelSt}>Budget</label>
-                        <Sel value={form.budget} onChange={(e) => set("budget", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
+                        <label htmlFor="cf-budget" style={labelSt}>Budget</label>
+                        <Sel id="cf-budget" value={form.budget} onChange={(e) => set("budget", e.target.value)} onFocus={focusIn} onBlur={blurIn} style={inputBase}>
                           <option value="">Select budget…</option>
                           <option>Under $500</option>
                           <option>$500 – $2,000</option>
@@ -576,8 +576,8 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label style={labelSt}>{selectedCat === "custom" ? "Project Description" : "Additional Notes"}</label>
-                      <textarea value={form.message} onChange={(e) => set("message", e.target.value)}
+                      <label htmlFor="cf-message" style={labelSt}>{selectedCat === "custom" ? "Project Description" : "Additional Notes"}</label>
+                      <textarea id="cf-message" value={form.message} onChange={(e) => set("message", e.target.value)}
                         required={selectedCat === "custom"}
                         placeholder={selectedCat === "custom" ? "Describe your project in detail…" : "Any extra details, deadlines, or requirements…"}
                         rows={4}
@@ -589,14 +589,14 @@ export default function Contact() {
                     <div style={{ flex: 1 }} />
 
                     {/* Submit */}
-                    <motion.button type="submit" disabled={status !== "idle"}
-                      whileHover={{ scale: status === "idle" ? 1.015 : 1 }}
+                    <motion.button type="submit" disabled={status === "sending" || status === "sent"}
+                      whileHover={{ scale: status === "idle" || status === "error" ? 1.015 : 1 }}
                       whileTap={{ scale: 0.98 }}
                       style={
                         status === "sent"
                           ? { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "14px 18px", borderRadius: 14, fontSize: 14, fontWeight: 700, background: "rgba(22,163,74,0.08)", color: "#16a34a", border: "1px solid rgba(22,163,74,0.18)", cursor: "default" }
                           : status === "error"
-                          ? { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "14px 18px", borderRadius: 14, fontSize: 14, fontWeight: 700, background: "rgba(220,38,38,0.08)", color: "#dc2626", border: "1px solid rgba(220,38,38,0.2)", cursor: "default" }
+                          ? { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "14px 18px", borderRadius: 14, fontSize: 14, fontWeight: 700, background: "rgba(220,38,38,0.08)", color: "#dc2626", border: "1px solid rgba(220,38,38,0.2)", cursor: "pointer" }
                           : { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "14px 18px", borderRadius: 14, fontSize: 14, fontWeight: 700, background: activeCat?.color ?? "#5B3CF5", color: "#fff", border: `1px solid ${activeCat?.color ?? "#5B3CF5"}`, boxShadow: `0 10px 24px ${activeCat?.color ?? "#5B3CF5"}38`, cursor: "pointer", opacity: status === "sending" ? 0.8 : 1 }
                       }>
                       {status === "sending" && (
@@ -624,8 +624,8 @@ export default function Contact() {
       <AnimatePresence>
         {(status === "sent" || status === "error") && (
           <motion.div
-            role="status"
-            aria-live="polite"
+            role={status === "error" ? "alert" : "status"}
+            aria-live={status === "error" ? "assertive" : "polite"}
             initial={{ opacity: 0, y: -24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.95 }}
@@ -648,11 +648,12 @@ export default function Contact() {
                 : "1px solid rgba(220,38,38,0.28)",
             }}
           >
-            {/* Progress bar */}
+            {/* Countdown bar for success only. Errors stay until dismissed —
+                they carry the fallback email link, which needs time to click. */}
             <motion.div
               initial={{ scaleX: 1 }}
-              animate={{ scaleX: 0 }}
-              transition={{ duration: status === "sent" ? 5 : 4, ease: "linear" }}
+              animate={{ scaleX: status === "sent" ? 0 : 1 }}
+              transition={{ duration: 5, ease: "linear" }}
               style={{
                 height: 3,
                 transformOrigin: "left",
@@ -702,6 +703,7 @@ export default function Contact() {
               {/* Close */}
               <button
                 onClick={() => setStatus("idle")}
+                aria-label="Dismiss notification"
                 style={{
                   width: 26, height: 26, borderRadius: 7, flexShrink: 0,
                   display: "flex", alignItems: "center", justifyContent: "center",
@@ -717,7 +719,6 @@ export default function Contact() {
       </AnimatePresence>
 
       <style>{`
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
         .contact-select { appearance: none; -webkit-appearance: none; }
         .contact-container input::placeholder,
         .contact-container textarea::placeholder { color: var(--text-3); }
@@ -729,7 +730,6 @@ export default function Contact() {
           .cat-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
         @media (max-width: 768px) {
-          .contact-container { padding-left: 22px !important; padding-right: 22px !important; }
           .form-two { grid-template-columns: 1fr !important; }
           .cat-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }

@@ -163,11 +163,8 @@ export default function Skills() {
       />
 
       <div
-        className="skills-container"
+        className="skills-container site-container"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 48px",
           position: "relative",
           zIndex: 1,
         }}
@@ -183,7 +180,7 @@ export default function Skills() {
               fontWeight: 500,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               marginBottom: 12,
             }}
           >
@@ -210,7 +207,7 @@ export default function Skills() {
               marginBottom: 10,
             }}
           >
-            Tech <span style={{ color: "#5B3CF5" }}>Stack</span>
+            Tech <span style={{ color: "var(--brand-text)" }}>Stack</span>
           </h2>
 
           <p
@@ -385,11 +382,6 @@ export default function Skills() {
 
       <style>{`
         @media (max-width: 768px) {
-          .skills-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-
           .category-header {
             align-items: flex-start !important;
             flex-direction: column !important;

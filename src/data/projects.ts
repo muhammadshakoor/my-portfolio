@@ -142,7 +142,8 @@ export const projects: Project[] = [
     bg: "rgba(108,60,245,0.1)",
     border: "rgba(108,60,245,0.22)",
     featured: true,
-    image: "/projects/entellica.jpg",
+    image: "/projects/entellica-showcase.jpg",
+    // Real screenshot (Workflow Studio) framed on a branded 16:10 backdrop.
     // Repository is private — no source link rather than a dead one.
     live: "#",
     caseStudy: {
@@ -205,8 +206,8 @@ export const projects: Project[] = [
     bg: "rgba(192,38,211,0.07)",
     border: "rgba(192,38,211,0.18)",
     featured: true,
-    image: "/projects/cosmetics-store.jpg",
-    imageAnchor: "top",
+    image: "/projects/cosmetics-store-showcase.jpg",
+    // Same framed-screenshot treatment as Entellica.
     live: "https://cosmetics-store-g8nt.vercel.app/",
     caseStudy: {
       role: "Full Stack Developer — Freelance",

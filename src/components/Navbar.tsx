@@ -49,7 +49,9 @@ export default function Navbar() {
           current = href;
         }
       }
-      if (current) setActive(current);
+      // Back above the first section (the hero) clears the highlight; keeping
+      // the last value left "About" lit while the visitor was on the hero.
+      setActive(current);
     };
 
     onScroll();
@@ -112,17 +114,12 @@ export default function Navbar() {
     >
       {/* Main navbar */}
       <div
-        className="navbar-inner"
+        className="navbar-inner site-container"
         style={{
-          width: "100%",
-          maxWidth: 1180,
-          margin: "0 auto",
           height: 64,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingLeft: 32,
-          paddingRight: 32,
         }}
       >
         {/* Logo */}
@@ -415,8 +412,6 @@ export default function Navbar() {
         @media (max-width: 768px) {
           .navbar-inner {
             height: 58px !important;
-            padding-left: 20px !important;
-            padding-right: 20px !important;
           }
         }
       `}</style>

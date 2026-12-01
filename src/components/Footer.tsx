@@ -99,11 +99,10 @@ export default function Footer() {
       />
 
       <div
-        className="footer-container"
+        className="footer-container site-container"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "42px 48px 28px",
+          paddingTop: 42,
+          paddingBottom: 28,
         }}
       >
         {/* Top footer row */}
@@ -297,11 +296,6 @@ export default function Footer() {
 
       <style>{`
         @media (max-width: 768px) {
-          .footer-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-
           .footer-main-row {
             flex-direction: column !important;
             text-align: center !important;

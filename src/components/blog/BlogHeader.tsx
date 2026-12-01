@@ -22,15 +22,12 @@ export default function BlogHeader() {
       }}
     >
       <div
+        className="blog-header-inner site-container"
         style={{
-          maxWidth: 1180,
-          margin: "0 auto",
           height: 64,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingLeft: 32,
-          paddingRight: 32,
         }}
       >
         {/* Logo */}
@@ -106,8 +103,6 @@ export default function BlogHeader() {
       <style>{`
         @media (max-width: 480px) {
           .blog-header-inner {
-            padding-left: 16px !important;
-            padding-right: 16px !important;
             height: 56px !important;
           }
         }

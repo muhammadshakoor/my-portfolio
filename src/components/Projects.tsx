@@ -95,7 +95,7 @@ function BrowserFrame({ p, emojiSize }: { p: Project; emojiSize: number }) {
             borderRadius: 999,
             background: "var(--bg-input)",
             border: "1px solid var(--border)",
-            fontSize: 9.5,
+            fontSize: 10.5,
             color: "var(--text-2)",
             textAlign: "center",
             whiteSpace: "nowrap",
@@ -442,7 +442,7 @@ function GridCard({ p, i }: { p: Project; i: number }) {
       >
         <p
           style={{
-            fontSize: 9,
+            fontSize: 10,
             fontWeight: 600,
             textTransform: "uppercase",
             letterSpacing: "0.14em",
@@ -569,11 +569,8 @@ export default function Projects() {
       />
 
       <div
-        className="projects-container"
+        className="projects-container site-container"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 48px",
           position: "relative",
           zIndex: 1,
         }}
@@ -589,7 +586,7 @@ export default function Projects() {
               fontWeight: 500,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               marginBottom: 12,
             }}
           >
@@ -616,7 +613,7 @@ export default function Projects() {
               marginBottom: 10,
             }}
           >
-            My <span style={{ color: "#5B3CF5" }}>Projects</span>
+            My <span style={{ color: "var(--brand-text)" }}>Projects</span>
           </h2>
 
           <p
@@ -818,12 +815,6 @@ export default function Projects() {
           }
         }
 
-        @media (max-width: 768px) {
-          .projects-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-        }
 
         @media (max-width: 420px) {
           .projects-grid {

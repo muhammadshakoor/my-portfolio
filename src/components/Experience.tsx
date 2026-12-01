@@ -134,11 +134,8 @@ export default function Experience() {
       />
 
       <div
-        className="experience-container"
+        className="experience-container site-container"
         style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 48px",
           position: "relative",
           zIndex: 1,
         }}
@@ -154,7 +151,7 @@ export default function Experience() {
               fontWeight: 500,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#5B3CF5",
+              color: "var(--brand-text)",
               marginBottom: 12,
             }}
           >
@@ -182,7 +179,7 @@ export default function Experience() {
             }}
           >
             Experience &{" "}
-            <span style={{ color: "#5B3CF5" }}>Education</span>
+            <span style={{ color: "var(--brand-text)" }}>Education</span>
           </h2>
 
           <p
@@ -517,21 +514,7 @@ export default function Experience() {
       />
 
       <style>{`
-        @keyframes pulse {
-          0%, 100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0.35;
-          }
-        }
-
         @media (max-width: 768px) {
-          .experience-container {
-            padding-left: 22px !important;
-            padding-right: 22px !important;
-          }
-
           .timeline-item {
             grid-template-columns: 48px 1fr !important;
             gap: 12px !important;
