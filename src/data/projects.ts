@@ -50,7 +50,8 @@ export const projects: Project[] = [
     bg: "rgba(232,74,42,0.07)",
     border: "rgba(232,74,42,0.18)",
     featured: true,
-    image: "/projects/stc-pl-forecasting.jpg",
+    image: "/projects/stc-pl-forecasting-showcase.jpg",
+    // Forecast grid with edited drivers, plus the submit-for-review dialog.
     // Client repository is private.
     live: "#",
     caseStudy: {
