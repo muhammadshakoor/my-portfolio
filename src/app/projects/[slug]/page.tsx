@@ -86,7 +86,7 @@ export default async function ProjectPage({
 
   const meta = [
     { label: "Role", value: caseStudy.role },
-    { label: "Timeline", value: caseStudy.timeline },
+    ...(caseStudy.timeline ? [{ label: "Timeline", value: caseStudy.timeline }] : []),
     ...(caseStudy.team ? [{ label: "Team", value: caseStudy.team }] : []),
     { label: "Category", value: project.cat },
     { label: "Stack", value: project.tags.slice(0, 3).join(" · ") },

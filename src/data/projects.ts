@@ -23,7 +23,8 @@ export type Project = {
   live: string;
   caseStudy: {
     role: string;
-    timeline: string;
+    /** Omitted when the real dates aren't known — better than a guessed year. */
+    timeline?: string;
     /** Set on team projects so the page states team size up front. */
     team?: string;
     /** Credit line for forked/derived work. */
@@ -39,102 +40,9 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "stc-pl-forecasting",
-    emoji: "📈",
-    title: "STC P&L Forecasting",
-    sub: "Enterprise Finance Dashboard",
-    desc: "Finance dashboard for Saudi Telecom Company — monthly forecasts across Consumer, Business, Wholesale & stc Pay segments. Built at Blutech Consulting.",
-    tags: ["React", "Vite", "TypeScript", "Power BI", "REST API"],
-    cat: "Enterprise",
-    color: "#e84a2a",
-    bg: "rgba(232,74,42,0.07)",
-    border: "rgba(232,74,42,0.18)",
-    featured: true,
-    image: "/projects/stc-pl-forecasting-showcase.jpg",
-    // Forecast grid with edited drivers, plus the submit-for-review dialog.
-    // Client repository is private.
-    live: "#",
-    caseStudy: {
-      role: "Frontend Developer — Blutech Consulting",
-      timeline: "2023 — Present",
-      overview: [
-        "STC Bahrain needed a single place to manage monthly profit & loss forecasts across four business segments: Consumer, Business, Wholesale, and stc Pay. Before this tool, forecasting lived in disconnected spreadsheets that were slow to consolidate and easy to break.",
-        "I worked on the React frontend of the forecasting platform — data-dense grids for entering and reviewing forecasts, segment-level dashboards, and Power BI embedded reporting for leadership views.",
-      ],
-      challenges: [
-        {
-          title: "Data-dense editable grids",
-          detail:
-            "Finance users expect spreadsheet-grade editing — keyboard navigation, bulk paste, and instant validation — inside a browser. We built virtualised grid views that stay responsive with thousands of cells.",
-        },
-        {
-          title: "Multi-segment consistency",
-          detail:
-            "Each segment has its own cost structure but rolls up into one P&L. The UI had to keep totals, allocations, and cross-segment rules consistent as users edit.",
-        },
-        {
-          title: "Enterprise review workflow",
-          detail:
-            "Forecasts move through draft, review, and approved states. The interface surfaces who changed what, and locks data at each approval gate.",
-        },
-      ],
-      outcomes: [
-        "Replaced spreadsheet-based consolidation with a single source of truth",
-        "Monthly forecast cycle became faster and auditable across 4 segments",
-        "Leadership reporting delivered through embedded Power BI dashboards",
-      ],
-    },
-  },
-  {
-    slug: "bank-lead-generation",
-    emoji: "🗺️",
-    title: "Bank Lead Generation",
-    sub: "Enterprise Field Agent Platform",
-    desc: "Field agent platform for a major bank — an interactive map displays nearby businesses, agents tap to generate leads and log visits for account opening pitches. Multi-level hierarchy: Branch, Region, Group, and Head levels, each with role-specific dashboards, lead favourites, and visit status tracking. Built at Blutech Consulting.",
-    tags: ["React", "TypeScript", "Node.js", "Express", "Google Maps", "PostgreSQL"],
-    cat: "Enterprise",
-    color: "#0369a1",
-    bg: "rgba(3,105,161,0.07)",
-    border: "rgba(3,105,161,0.18)",
-    featured: true,
-    image: "/projects/bank-lead-generation.jpg",
-    // Client repository is private.
-    live: "#",
-    caseStudy: {
-      role: "Full Stack Developer — Blutech Consulting",
-      timeline: "2024 — Present",
-      overview: [
-        "A major bank wanted its field agents to stop working from printed lists and start generating leads on the ground. The platform puts an interactive map in agents' hands: nearby businesses appear as pins, and one tap creates a lead and logs a visit for an account-opening pitch.",
-        "The system mirrors the bank's real org chart — Branch, Region, Group, and Head levels — so every manager sees dashboards scoped to their own territory, with lead favourites and visit status tracking at each level.",
-      ],
-      challenges: [
-        {
-          title: "Map performance with dense business data",
-          detail:
-            "City centres can have hundreds of businesses in one viewport. Marker clustering and viewport-based fetching keep the Google Maps experience smooth on mid-range phones agents actually carry.",
-        },
-        {
-          title: "Four-level role hierarchy",
-          detail:
-            "Branch, Region, Group, and Head each need different data scopes and actions. We modelled this as role-based access on the API plus role-specific dashboard views, so one codebase serves the whole hierarchy.",
-        },
-        {
-          title: "Visit lifecycle tracking",
-          detail:
-            "A lead moves from spotted on the map → visited → pitched → converted. The status model had to be simple enough for agents in the field and rich enough for management reporting.",
-        },
-      ],
-      outcomes: [
-        "Agents generate and log leads directly from an interactive map",
-        "Role-scoped dashboards for all four management levels",
-        "Visit tracking gives management real pipeline visibility",
-      ],
-    },
-  },
-  {
     slug: "entellica",
     emoji: "⚙️",
-    title: "Entellica",
+    title: "Entellica AI",
     sub: "Enterprise AI-Agent Orchestration Platform",
     desc: "A visual, node-based builder where non-engineers compose LLM workflows, paired with an operator console for running agents and an admin portal for governance. Built by a team of 9 on top of the open-source Langflow, with a large custom layer for permissions, token budgets, and policy-checked database access.",
     tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "React Flow", "Zustand", "Python", "Docker"],
@@ -146,7 +54,7 @@ export const projects: Project[] = [
     image: "/projects/entellica-showcase.jpg",
     // Real screenshot (Workflow Studio) framed on a branded 16:10 backdrop.
     // Repository is private — no source link rather than a dead one.
-    live: "#",
+    live: "https://entellica.online",
     caseStudy: {
       role: "Frontend / UI Contributor — Blutech Consulting",
       timeline: "May 2026 — July 2026 (active)",
@@ -196,6 +104,107 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "stc-pl-forecasting",
+    emoji: "📈",
+    title: "STC P&L Forecasting",
+    sub: "Enterprise Finance Dashboard",
+    desc: "Enterprise finance dashboard for Saudi Telecom Company — 12-month P&L forecasts across Consumer, Business, Wholesale & stc Pay, with LDAP sign-in and RBAC for 500+ production users. Built at Blutech Consulting.",
+    tags: ["React", "TypeScript", "Redux", "Node.js", "SQL Server", "LDAP"],
+    cat: "Enterprise",
+    color: "#e84a2a",
+    bg: "rgba(232,74,42,0.07)",
+    border: "rgba(232,74,42,0.18)",
+    featured: true,
+    image: "/projects/stc-pl-forecasting-showcase.jpg",
+    // Forecast grid with edited drivers, plus the submit-for-review dialog.
+    // Client repository is private.
+    live: "#",
+    caseStudy: {
+      role: "Full Stack Developer — Blutech Consulting",
+      timeline: "2025 — Present",
+      overview: [
+        "STC Bahrain needed a single place to manage monthly profit & loss forecasts across four business segments: Consumer, Business, Wholesale, and stc Pay. Before this tool, forecasting lived in disconnected spreadsheets that were slow to consolidate and easy to break.",
+        "I work across the stack: a React + Redux + TypeScript frontend with a 12-month P&L calendar view of historical actuals and future forecasts, and a Node.js/Express + SQL Server backend with Active Directory/LDAP authentication and per-segment RBAC for 500+ production users. The backend also integrates with a PySpark forecasting pipeline that processes 2,000+ revenue driver datasets.",
+      ],
+      challenges: [
+        {
+          title: "Data-dense editable grids",
+          detail:
+            "Finance users expect spreadsheet-grade editing — keyboard navigation, bulk paste, and instant validation — inside a browser. We built virtualised grid views that stay responsive with thousands of cells.",
+        },
+        {
+          title: "Multi-segment consistency",
+          detail:
+            "Each segment has its own cost structure but rolls up into one P&L. The UI had to keep totals, allocations, and cross-segment rules consistent as users edit.",
+        },
+        {
+          title: "Enterprise review workflow",
+          detail:
+            "Forecasts move through a submission and approval state machine — Draft → Submitted → Approved or Returned. The interface surfaces who changed what, and locks data at each approval gate.",
+        },
+        {
+          title: "Enterprise identity and access",
+          detail:
+            "Users sign in with their corporate Active Directory accounts over LDAP, and role-based access is scoped per business segment, so each team sees and edits only its own forecasts.",
+        },
+      ],
+      outcomes: [
+        "Replaced spreadsheet-based consolidation with a single source of truth",
+        "Monthly forecast cycle became faster and auditable across 4 segments",
+        "LDAP sign-in and per-segment RBAC for 500+ production users",
+      ],
+    },
+  },
+  {
+    slug: "bank-lead-generation",
+    emoji: "🗺️",
+    title: "Lead Generation for Banks",
+    sub: "Map-Based Field Agent Platform",
+    desc: "Field agent platform for a major bank — an interactive map displays nearby businesses, agents tap to generate leads and log visits for account opening pitches. Multi-level hierarchy: Branch, Region, Group, and Head levels, each with role-specific dashboards, lead favourites, and visit status tracking. Built at Blutech Consulting.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "Google Maps", "PostgreSQL"],
+    cat: "Enterprise",
+    color: "#0369a1",
+    bg: "rgba(3,105,161,0.07)",
+    border: "rgba(3,105,161,0.18)",
+    featured: true,
+    image: "/projects/bank-lead-generation-showcase.jpg",
+    // Recreated UI (the client app is private, so no real screenshot can be
+    // published): territory map with status pins, nearby-business list, and the
+    // agent's phone view, framed like the STC and Entellica showcases.
+    // Client repository is private.
+    live: "#",
+    caseStudy: {
+      role: "Full Stack Developer — Blutech Consulting",
+      timeline: "2025 — Present",
+      overview: [
+        "A major bank wanted its field agents to stop working from printed lists and start generating leads on the ground. The platform puts an interactive map in agents' hands: nearby businesses appear as pins, and one tap creates a lead and logs a visit for an account-opening pitch.",
+        "The system mirrors the bank's real org chart — Branch, Region, Group, and Head levels — so every manager sees dashboards scoped to their own territory, with lead favourites and visit status tracking at each level.",
+      ],
+      challenges: [
+        {
+          title: "Map performance with dense business data",
+          detail:
+            "City centres can have hundreds of businesses in one viewport. Marker clustering and viewport-based fetching keep the Google Maps experience smooth on mid-range phones agents actually carry.",
+        },
+        {
+          title: "Four-level role hierarchy",
+          detail:
+            "Branch, Region, Group, and Head each need different data scopes and actions. We modelled this as role-based access on the API plus role-specific dashboard views, so one codebase serves the whole hierarchy.",
+        },
+        {
+          title: "Visit lifecycle tracking",
+          detail:
+            "A lead moves from spotted on the map → visited → pitched → converted. The status model had to be simple enough for agents in the field and rich enough for management reporting.",
+        },
+      ],
+      outcomes: [
+        "Agents generate and log leads directly from an interactive map",
+        "Role-scoped dashboards for all four management levels",
+        "Visit tracking gives management real pipeline visibility",
+      ],
+    },
+  },
+  {
     slug: "cosmetics-store",
     emoji: "💎",
     title: "Cosmetics Store",
@@ -211,10 +220,9 @@ export const projects: Project[] = [
     // Same framed-screenshot treatment as Entellica.
     live: "https://cosmetics-store-g8nt.vercel.app/",
     caseStudy: {
-      role: "Full Stack Developer — Freelance",
-      timeline: "2022 — 2023",
+      role: "Full Stack Developer — Personal Project",
       overview: [
-        "A complete e-commerce platform for a cosmetics brand: product catalog with categories and search, shopping cart, Stripe checkout, order tracking for customers, and an admin dashboard for inventory and order management.",
+        "A complete e-commerce platform for a cosmetics storefront: product catalog with categories and search, shopping cart, Stripe checkout, order tracking for customers, and an admin dashboard for inventory and order management.",
         "Built on PostgreSQL with a typed Node.js API and a React storefront, with JWT authentication and role-based access separating customers from store admins.",
       ],
       challenges: [
@@ -246,8 +254,8 @@ export const projects: Project[] = [
     emoji: "🏨",
     title: "Smart Guest",
     sub: "Hotel Management System",
-    desc: "Full-featured hotel management with booking engine, room management, invoicing, and real-time availability. Role-based admin dashboard with analytics.",
-    tags: ["React", "Node.js", "MongoDB", "Express", "TypeScript"],
+    desc: "Role-based hotel management system for Guests, Staff, and Admins — full booking lifecycle, service requests with staff assignment, and an admin analytics dashboard. bcrypt + session auth on a 3NF SQLite schema.",
+    tags: ["Node.js", "Express", "SQLite", "JavaScript", "HTML", "CSS"],
     cat: "Full Stack",
     color: "#5B3CF5",
     bg: "rgba(91,60,245,0.08)",
@@ -257,33 +265,32 @@ export const projects: Project[] = [
     github: "https://github.com/muhammadshakoor/smart-guest-hotel",
     live: "#",
     caseStudy: {
-      role: "Full Stack Developer — Freelance",
-      timeline: "2022 — 2023",
+      role: "Full Stack Developer — Personal Project",
       overview: [
-        "Smart Guest is an end-to-end hotel management system: a booking engine for guests and an operations dashboard for staff, covering room management, invoicing, and real-time availability.",
-        "I designed and built the whole stack — MongoDB data model, Express REST API, and a React dashboard with role-based access for reception, housekeeping, and management.",
+        "Smart Guest is a role-based hotel management system with three roles — Guest, Staff, and Admin. Guests book rooms and raise service requests, staff work the requests assigned to them, and admins oversee operations through an analytics dashboard.",
+        "I built the whole stack: a Node.js + Express server, a SQLite database normalised to third normal form, and a plain HTML/CSS/JavaScript frontend, with bcrypt password hashing and session-based authentication.",
       ],
       challenges: [
         {
-          title: "Real-time availability",
+          title: "Booking lifecycle as a state machine",
           detail:
-            "Double-booking is the cardinal sin of hotel software. Availability checks are enforced at the API level with date-range queries, so two simultaneous bookings can never claim the same room-night.",
+            "A booking moves through explicit states from request to checkout, and only valid transitions are allowed. Modelling it as a state machine keeps the rules in one place instead of scattered across route handlers.",
         },
         {
-          title: "Invoicing and billing flows",
+          title: "Service requests with staff assignment",
           detail:
-            "Stays change — late checkouts, room upgrades, extra services. The invoicing module recalculates totals from the stay record so bills always match reality.",
+            "Guests raise service requests during a stay; admins assign them to staff, who update their status. Each role sees only the requests that concern it.",
         },
         {
-          title: "Role-based dashboard",
+          title: "Normalised schema and secure sessions",
           detail:
-            "Reception, housekeeping, and managers need different views of the same data. JWT-backed roles drive both API authorisation and which dashboard modules render.",
+            "The SQLite schema is normalised to 3NF to avoid duplicated guest, room, and booking data. Passwords are hashed with bcrypt, and server-side sessions carry the user's role into every authorisation check.",
         },
       ],
       outcomes: [
-        "Complete booking-to-invoice flow in one system",
-        "Real-time room availability with conflict-safe booking",
-        "Analytics dashboard for occupancy and revenue tracking",
+        "Three role-specific experiences — Guest, Staff, and Admin — in one system",
+        "Full booking lifecycle with enforced state transitions",
+        "Admin analytics dashboard over a 3NF relational schema",
       ],
     },
   },
@@ -334,7 +341,7 @@ export const projects: Project[] = [
     emoji: "🧠",
     title: "MNIST CNN & KITTI Object Detection",
     sub: "Deep Learning & Computer Vision",
-    desc: "Built and benchmarked 5 CNN architectures for real-time handwritten digit recognition on MNIST, then fine-tuned a Faster R-CNN model to detect Cars, Pedestrians, and Cyclists in live KITTI driving footage. Delivered production-ready model weights, mAP benchmarks, and visual detection outputs.",
+    desc: "Built and benchmarked 5 CNN architectures for handwritten digit recognition on MNIST (up to ~99.5% accuracy), then fine-tuned a Faster R-CNN (MobileNetV3-FPN) to detect Cars, Pedestrians, and Cyclists in real KITTI driving footage across three experiments, reaching ~0.59 mAP.",
     tags: ["Python", "PyTorch", "TorchVision", "Jupyter", "MNIST", "KITTI", "Faster R-CNN"],
     cat: "AI/ML",
     color: "#5B3CF5",
@@ -345,33 +352,32 @@ export const projects: Project[] = [
     github: "https://github.com/muhammadshakoor/mnist-cnn-kitti-object-detection",
     live: "#",
     caseStudy: {
-      role: "ML Engineer — Research Project",
-      timeline: "2024",
+      role: "Deep Learning Project — PyTorch",
       overview: [
-        "A two-part computer vision project: first, building and benchmarking five CNN architectures for handwritten digit recognition on MNIST; second, fine-tuning a Faster R-CNN model to detect Cars, Pedestrians, and Cyclists in KITTI autonomous-driving footage.",
-        "Deliverables included production-ready model weights, mAP benchmarks comparing architectures, and visual detection outputs on real driving scenes.",
+        "A two-part computer vision project in PyTorch: first, building and benchmarking five CNN architectures for handwritten digit recognition on MNIST; second, fine-tuning a pre-trained Faster R-CNN to detect Cars, Pedestrians, and Cyclists in KITTI driving footage.",
+        "Deliverables include saved model weights, training curves and confusion matrices, mAP comparisons across experiments, and visual detection outputs on real driving scenes — as both Jupyter notebooks and plain Python scripts.",
       ],
       challenges: [
         {
           title: "Fair architecture comparison",
           detail:
-            "Five CNN variants were trained under identical conditions — same splits, augmentation, and schedules — so accuracy and speed differences reflect architecture, not training luck.",
+            "Five CNN variants — baseline, more filters, deeper, batch norm, and ELU + batch norm — were trained under the same data and schedule, so accuracy differences reflect architecture rather than training luck. Accuracy climbed from ~99.2% for the baseline to ~99.5% with batch normalisation.",
         },
         {
           title: "Transfer learning on KITTI",
           detail:
-            "Fine-tuning Faster R-CNN for three road-user classes meant balancing a small labelled dataset against overfitting, using staged unfreezing and careful augmentation.",
+            "A Faster R-CNN with a MobileNetV3-FPN backbone was fine-tuned in three experiments: frozen backbone with only the head trained (~0.52 mAP), full fine-tuning (~0.57 mAP), and temporal frame stacking with 6-channel input (~0.59 mAP).",
         },
         {
-          title: "Meaningful evaluation",
+          title: "Building labels from raw KITTI data",
           detail:
-            "Detection quality is reported as per-class mAP with visual outputs on held-out driving footage, not just a single headline number.",
+            "KITTI raw sequences ship 3D tracklets, not 2D boxes. The pipeline parses the tracklet XML, projects 3D boxes into the camera image using the calibration matrices, and derives the 2D bounding boxes used for training.",
         },
       ],
       outcomes: [
-        "5 CNN architectures benchmarked head-to-head on MNIST",
-        "Faster R-CNN fine-tuned for Cars, Pedestrians & Cyclists on KITTI",
-        "Reproducible notebooks, weights, and mAP benchmark reports",
+        "5 CNN architectures benchmarked head-to-head on MNIST, up to ~99.5% accuracy",
+        "Faster R-CNN fine-tuned for Cars, Pedestrians & Cyclists, up to ~0.59 mAP",
+        "Reproducible notebooks, scripts, and saved model weights",
       ],
     },
   },

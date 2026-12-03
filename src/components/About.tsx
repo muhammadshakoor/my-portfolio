@@ -52,14 +52,14 @@ const services = [
   {
     icon: Server,
     title: "Backend",
-    desc: "Node.js · Express · REST · GraphQL",
+    desc: "Node.js · Express · REST · SQL Server",
     color: "#00A882",
     bg: "rgba(0,168,130,0.08)",
   },
   {
     icon: Radio,
     title: "Power Platform",
-    desc: "Power Apps · Automate · BI · SharePoint",
+    desc: "Power Apps · Automate · BI · Copilot Studio",
     color: "#e84a2a",
     bg: "rgba(232,74,42,0.07)",
   },
@@ -491,7 +491,11 @@ export default function About() {
                   </strong>{" "}
                   — a finance dashboard for Saudi Telecom Company managing
                   monthly forecasts across Consumer, Business, Wholesale, and
-                  stc Pay segments.
+                  stc Pay segments — and the frontend of{" "}
+                  <strong style={{ color: "var(--text-1)", fontWeight: 500 }}>
+                    Entellica AI
+                  </strong>
+                  , an enterprise AI-agent orchestration platform.
                 </>,
                 <>
                   I ship end-to-end web applications — from database schema to

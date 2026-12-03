@@ -17,7 +17,9 @@ export const siteConfig = {
   company: "Blutech Consulting",
   // Shown in Hero and About — keep them in one place so they can't drift apart.
   stats: {
-    years: "3+",
+    // Professional development experience since May 2025 (internships before
+    // that are listed separately in Experience). Keep in step with the resume.
+    years: "1.5+",
     projects: "9+",
   },
   twitterHandle: "@Muhamma45190755",
