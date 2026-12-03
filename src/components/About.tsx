@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import {
   MapPin,
   Briefcase,
@@ -90,6 +90,30 @@ const chipStyles = {
     border: "1px solid var(--chip-n-border)",
   },
 };
+
+/* ─── Count-up number ──────────────────────────────────────────────── */
+/* Counts "15+" up from 0+ once `start` turns true. The final value is what
+   the server renders, so without JS (or with reduced motion) the real number
+   shows; the cards are still invisible when the count resets to 0. */
+function CountUp({ value, start }: { value: string; start: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(value);
+
+  useEffect(() => {
+    const match = /^(\d+)(.*)$/.exec(value);
+    if (!start || reduceMotion || !match) return;
+    const target = Number(match[1]);
+    const suffix = match[2];
+    const controls = animate(0, target, {
+      duration: 1.6,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setDisplay(`${Math.round(v)}${suffix}`),
+    });
+    return () => controls.stop();
+  }, [start, reduceMotion, value]);
+
+  return <>{display}</>;
+}
 
 /* ─── Component ─────────────────────────────────────────────────────── */
 export default function About() {
@@ -402,7 +426,7 @@ export default function About() {
                       color: s.color,
                     }}
                   >
-                    {s.n}
+                    <CountUp value={s.n} start={inView} />
                   </p>
 
                   <p
@@ -605,6 +629,7 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.35 + i * 0.08, duration: 0.5 }}
+              className="spotlight"
               whileHover={{
                 y: -4,
                 boxShadow: "0 8px 24px rgba(13,13,13,0.08)",

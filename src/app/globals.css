@@ -21,6 +21,12 @@ html { scroll-behavior: smooth; }
   /* Brand purple for text. #5B3CF5 is only ~3.2:1 on navy, so dark mode uses
      a lighter indigo; light mode keeps the brand colour. */
   --brand-text: #818CF8;
+  /* Interactive effects (see "Interaction effects" below) */
+  --shimmer-a: #00C8FF;
+  --shimmer-b: #818CF8;
+  --shimmer-c: #2DD4BF;
+  --spot-fill: rgba(129,140,248,0.14);
+  --spot-border: rgba(129,140,248,0.8);
   --border: rgba(255,255,255,0.08);
   --divider: rgba(0,180,255,0.18);
   --shadow-sm: 0 8px 28px rgba(0,0,0,0.2);
@@ -83,6 +89,11 @@ html { scroll-behavior: smooth; }
   --text-3: #737370;
   --text-b: #3A3A3A;
   --brand-text: #5B3CF5;
+  --shimmer-a: #5B3CF5;
+  --shimmer-b: #0284C7;
+  --shimmer-c: #0f766e;
+  --spot-fill: rgba(91,60,245,0.06);
+  --spot-border: rgba(91,60,245,0.45);
   --border: #E8E8E2;
   --divider: #D8D8D0;
   --shadow-sm: 0 8px 28px rgba(13,13,13,0.035);
@@ -228,6 +239,79 @@ body {
 @keyframes pulse     { 0%,100%{opacity:1} 50%{opacity:0.35} }
 @keyframes blink     { 0%,100%{opacity:1} 50%{opacity:0} }
 .cursor-blink { animation: blink 1s step-end infinite; }
+
+/* ── Interaction effects ─────────────────────────────────────────────── */
+
+/* Slow gradient drifting through text (hero name). Pure CSS, so it paints
+   with the server HTML and doesn't wait for hydration. */
+.text-shimmer {
+  background: linear-gradient(90deg, var(--shimmer-a), var(--shimmer-b), var(--shimmer-c), var(--shimmer-a));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 9s ease-in-out infinite;
+}
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Cursor spotlight: a soft glow plus a lit border that follow the pointer.
+   SpotlightTracker writes --mx/--my on whichever .spotlight is under the
+   cursor. ::before sits between the card background and its content
+   (z-index -1 inside the isolated stacking context); ::after is a 1px
+   ring cut out with a mask. */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.spotlight::before {
+  z-index: -1;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), var(--spot-fill), transparent 45%);
+}
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--spot-border), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before,
+  .spotlight:hover::after { opacity: 1; }
+}
+
+/* Project screenshots ease in a little while their card is hovered. */
+.zoom-media img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom-trigger:hover .zoom-media img { transform: scale(1.045); }
+}
+
+/* Light streak across primary buttons on hover. */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -75%;
+  width: 45%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine:hover::after { left: 135%; transition: left 0.75s ease; }
+}
 
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {

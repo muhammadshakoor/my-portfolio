@@ -267,7 +267,7 @@ function FeaturedCard({ p, index }: { p: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
-      className="featured-card-grid"
+      className="featured-card-grid spotlight zoom-trigger"
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 1.1fr)",
@@ -286,7 +286,7 @@ function FeaturedCard({ p, index }: { p: Project; index: number }) {
     >
       {/* Visual */}
       <div
-        className="featured-visual"
+        className="featured-visual zoom-media"
         style={{
           order: isEven ? 0 : 1,
           borderRadius: 16,
@@ -379,6 +379,7 @@ function GridCard({ p, i }: { p: Project; i: number }) {
   return (
     <motion.article
       layout
+      className="spotlight zoom-trigger"
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
@@ -399,6 +400,7 @@ function GridCard({ p, i }: { p: Project; i: number }) {
     >
       {/* Thumbnail */}
       <div
+        className="zoom-media"
         style={{
           height: 148,
           background: `linear-gradient(135deg, ${p.color}22, var(--bg-section, transparent))`,

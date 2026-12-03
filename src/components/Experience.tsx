@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Briefcase, GraduationCap, ArrowUpRight } from "lucide-react";
 
 const items = [
@@ -74,6 +74,15 @@ const items = [
 export default function Experience() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+
+  // The timeline fills with colour as the visitor scrolls through it.
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 55%"],
+  });
+  const timelineFill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: 28 },
@@ -198,6 +207,7 @@ export default function Experience() {
 
         {/* Timeline */}
         <div
+          ref={timelineRef}
           className="timeline-wrapper"
           style={{
             position: "relative",
@@ -216,6 +226,23 @@ export default function Experience() {
               left: 22,
               width: 1,
               background: "var(--timeline-line)",
+            }}
+          />
+          {/* Coloured fill drawn over the grey line as the section scrolls by */}
+          <motion.div
+            aria-hidden
+            className="timeline-fill"
+            style={{
+              position: "absolute",
+              top: 16,
+              bottom: 16,
+              left: 21,
+              width: 3,
+              borderRadius: 3,
+              background: "linear-gradient(180deg, #5B3CF5, #00C8FF 55%, #00A882)",
+              boxShadow: "0 0 14px rgba(91,60,245,0.45)",
+              transformOrigin: "top",
+              scaleY: reduceMotion ? 1 : timelineFill,
             }}
           />
 
@@ -265,6 +292,7 @@ export default function Experience() {
 
               {/* Card */}
               <motion.div
+                className="spotlight"
                 whileHover={{
                   y: -4,
                   boxShadow: "0 14px 36px rgba(13,13,13,0.075)",
@@ -524,6 +552,10 @@ export default function Experience() {
             left: 23px !important;
           }
 
+          .timeline-fill {
+            left: 22px !important;
+          }
+
           .experience-card-top {
             flex-direction: column !important;
             align-items: flex-start !important;
@@ -540,7 +572,8 @@ export default function Experience() {
             grid-template-columns: 1fr !important;
           }
 
-          .timeline-line {
+          .timeline-line,
+          .timeline-fill {
             display: none !important;
           }
 

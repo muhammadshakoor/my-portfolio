@@ -153,6 +153,7 @@ export default function Testimonials() {
             <motion.figure
               key={t.name + t.role}
               {...fadeUp(0.12 + i * 0.1)}
+              className="spotlight"
               whileHover={{ y: -4, boxShadow: "var(--shadow-md)" }}
               style={{
                 display: "flex",

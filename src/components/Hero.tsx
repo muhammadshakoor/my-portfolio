@@ -245,7 +245,7 @@ export default function Hero() {
               color: "var(--text-1)",
             }}
           >
-            <span style={{ color: "var(--accent-highlight)" }}>Muhammad</span>
+            <span className="text-shimmer">Muhammad</span>
             <br />
             <span style={{ color: "var(--hero-surname)" }}>Shakoor</span>
           </h1>
@@ -292,6 +292,7 @@ export default function Hero() {
           <div className="hero-cta-buttons hero-fade" style={{ ...fade(0.3), display: "flex", flexWrap: "wrap", gap: "14px" }}>
             <button
               onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
+              className="btn-shine"
               style={{
                 display: "inline-flex", alignItems: "center", gap: "8px",
                 padding: "13px 22px", borderRadius: 14,

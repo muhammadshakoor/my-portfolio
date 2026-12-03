@@ -249,7 +249,7 @@ export default function Navbar() {
             onClick={() => go("#contact")}
             whileHover={{ scale: 1.04, boxShadow: "0 10px 28px rgba(91,60,245,0.32)" }}
             whileTap={{ scale: 0.96 }}
-            className="text-sm"
+            className="text-sm btn-shine"
             style={{
               borderRadius: 12,
               padding: "9px 20px",
@@ -389,7 +389,7 @@ export default function Navbar() {
             <div className="mt-2 pt-2" style={{ borderTop: "1px solid var(--menu-divider)" }}>
               <button
                 onClick={() => go("#contact")}
-                className="w-full text-sm"
+                className="w-full text-sm btn-shine"
                 style={{
                   borderRadius: 10,
                   padding: "11px 16px",

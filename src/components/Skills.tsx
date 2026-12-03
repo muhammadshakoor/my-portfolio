@@ -236,7 +236,7 @@ export default function Skills() {
             <motion.div
               key={cat.name}
               {...fadeUp(0.1 + ci * 0.12)}
-              className="skills-category"
+              className="skills-category spotlight"
               style={{
                 background: "var(--bg-card)",
                 border: "1px solid var(--border)",
