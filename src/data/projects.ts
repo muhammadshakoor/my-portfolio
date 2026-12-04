@@ -261,7 +261,7 @@ export const projects: Project[] = [
     bg: "rgba(91,60,245,0.08)",
     border: "rgba(91,60,245,0.18)",
     featured: false,
-    image: "/projects/smart-guest.jpg",
+    image: "/projects/smart-guest-showcase.jpg",
     github: "https://github.com/muhammadshakoor/smart-guest-hotel",
     live: "#",
     caseStudy: {
@@ -306,7 +306,7 @@ export const projects: Project[] = [
     bg: "rgba(91,60,245,0.08)",
     border: "rgba(91,60,245,0.18)",
     featured: false,
-    image: "/projects/crud-app.jpg",
+    image: "/projects/crud-app-showcase.jpg",
     github: "https://github.com/muhammadshakoor/crud_app",
     // Previous Vercel deployment is gone; re-add once redeployed.
     live: "#",
@@ -348,7 +348,7 @@ export const projects: Project[] = [
     bg: "rgba(91,60,245,0.08)",
     border: "rgba(91,60,245,0.18)",
     featured: false,
-    image: "/projects/mnist-cnn-kitti-object-detection.jpg",
+    image: "/projects/mnist-cnn-kitti-object-detection-showcase.jpg",
     github: "https://github.com/muhammadshakoor/mnist-cnn-kitti-object-detection",
     live: "#",
     caseStudy: {
@@ -393,7 +393,7 @@ export const projects: Project[] = [
     bg: "rgba(0,168,130,0.08)",
     border: "rgba(0,168,130,0.18)",
     featured: false,
-    image: "/projects/rest-api-boilerplate.jpg",
+    image: "/projects/rest-api-boilerplate-showcase.jpg",
     // Private repository.
     live: "#",
     caseStudy: {
@@ -439,7 +439,7 @@ export const projects: Project[] = [
     bg: "rgba(0,168,130,0.08)",
     border: "rgba(0,168,130,0.18)",
     featured: false,
-    image: "/projects/jwt-auth-system.jpg",
+    image: "/projects/jwt-auth-system-showcase.jpg",
     // Private repository.
     live: "#",
     caseStudy: {
