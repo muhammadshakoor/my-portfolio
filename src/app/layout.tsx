@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/lib/site";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import SpotlightTracker from "@/components/SpotlightTracker";
+import ChatWidgetPlacement from "@/components/ChatWidgetPlacement";
 import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
 
@@ -120,7 +121,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}>
+    // suppressHydrationWarning: the theme script below sets data-theme on <html> before
+    // React hydrates, so the attribute always differs from the server HTML. Applies to
+    // this element's attributes only, not its children.
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       {/* Inline script runs before React hydration to prevent theme flash */}
       <head>
         <script
@@ -143,6 +151,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <WhatsAppFloat />
           <SpotlightTracker />
+          <ChatWidgetPlacement />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
@@ -150,6 +159,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script
           src="https://cdn.zanderio.ai/widget/loader.js"
           data-id="wdg_VCdfgqUPA7V4MJgnGNZ3K1lE"
+          strategy="lazyOnload"
+        />
+        {/* AI chat widget (self-hosted on Railway) — loads on browser idle so it can't delay LCP */}
+        <Script
+          src="https://dynamic-sparkle-copy-copy-production.up.railway.app/webchat.js"
+          data-endpoint="Zoz9flaC4_E38CO6RESr6Xj3cfyWcTO8"
           strategy="lazyOnload"
         />
       </body>

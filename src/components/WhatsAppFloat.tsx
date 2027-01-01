@@ -1,69 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa6";
 import { X } from "lucide-react";
 
-/* Sections that already show a WhatsApp link. While one is on screen the
-   floating button is redundant, and on phones it sits over the content. */
-const SECTIONS_WITH_WHATSAPP = ["hero", "contact"];
-
 export default function WhatsAppFloat() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [covered, setCovered] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const els = SECTIONS_WITH_WHATSAPP
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (els.length === 0) return;
-
-    const visible = new Set<Element>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target);
-          else visible.delete(e.target);
-        }
-        setCovered(visible.size > 0);
-      },
-      // "On screen" = crossing the middle band of the viewport. A ratio
-      // threshold would never fire for the Contact section on phones, where
-      // it is several screens tall.
-      { rootMargin: "-35% 0px -35% 0px", threshold: 0 },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => {
-      io.disconnect();
-      setCovered(false);
-    };
-  }, [pathname]);
 
   return (
     <div
       className="wa-float"
-      aria-hidden={covered || undefined}
       style={{
         position: "fixed",
         bottom: 28,
-        // Left corner: the Zanderio chat widget owns bottom-right (z-index 2147483647)
+        // Left corner: the Zanderio and Railway chat widgets share bottom-right
         left: 28,
         zIndex: 999,
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
         gap: 10,
-        opacity: covered ? 0 : 1,
-        transform: covered ? "translateY(12px) scale(0.9)" : "none",
-        pointerEvents: covered ? "none" : "auto",
-        visibility: covered ? "hidden" : "visible",
-        transition: covered
-          ? "opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s"
-          : "opacity 0.25s ease, transform 0.25s ease, visibility 0s",
       }}
     >
       {/* Tooltip bubble */}
